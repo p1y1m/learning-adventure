@@ -57,6 +57,7 @@ export interface ProgressState {
   multiplicationAttempts: Record<string, { correct: number; assisted: number }>
   multiplicationFactStats: Record<string, MultiplicationFactStats>
   recentMultiplicationQuestions: Record<string, string[]>
+  recentFractionExercises: string[]
   technologyObjectives: string[]
   savedSlide?: SavedSlide
   savedDocument?: SavedDocument

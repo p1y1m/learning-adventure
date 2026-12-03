@@ -187,6 +187,7 @@ test('la biblioteca tecnológica permite construir y guardar una creación en m�
 })
 
 test('los laboratorios matemáticos permiten construir respuestas sin alternativas', async ({ page }) => {
+  test.setTimeout(45_000)
   await page.getByRole('button', { name: 'Continuar sin nombre' }).click()
   await page.getByRole('button', { name: /Matemáticas/ }).click()
   await page.getByRole('button', { name: /Parejas de productos/ }).click()
@@ -196,12 +197,42 @@ test('los laboratorios matemáticos permiten construir respuestas sin alternativ
   }
   await expect(page.getByRole('status')).toContainText('¡Correcto! ¡Muy bien!')
   await page.getByRole('button', { name: /Volver/ }).click()
-  await page.getByRole('button', { name: /Pinta una fracción/ }).click()
-  await page.getByRole('button', { name: 'Parte 1' }).click()
-  await page.getByRole('button', { name: 'Parte 2' }).click()
-  await page.getByRole('button', { name: 'Parte 3' }).click()
-  await page.getByRole('button', { name: 'Comprobar fracción' }).click()
-  await expect(page.getByRole('status')).toContainText('3 de 8 partes')
+  await page.getByRole('button', { name: /Aventura de fracciones/ }).click()
+  const recentKeys: string[] = []
+  for (let question = 0; question < 5; question += 1) {
+    const card = page.locator('.fraction-question')
+    const key = (await card.getAttribute('data-key'))!
+    recentKeys.push(key)
+    const mechanic = await card.getAttribute('data-mechanic')
+    const numerator = Number(await card.getAttribute('data-numerator'))
+    const denominator = Number(await card.getAttribute('data-denominator'))
+    if (mechanic === 'select' || mechanic === 'context' || mechanic === 'compare') {
+      await card.locator('[data-correct="true"]').click()
+    } else if (mechanic === 'fill') {
+      for (let part = 1; part <= numerator; part += 1) await page.getByRole('button', { name: `Parte ${part}` }).click()
+      await page.getByRole('button', { name: 'Comprobar lo que pinté' }).click()
+    } else if (mechanic === 'match') {
+      const labels = await card.locator('.fraction-card-column').first().getByRole('button').allTextContents()
+      for (const label of labels) {
+        await card.locator('.fraction-card-column').first().getByRole('button', { name: label, exact: true }).click()
+        await page.getByRole('button', { name: `Dibujo ${label}` }).click()
+      }
+    } else if (mechanic === 'complete') {
+      for (let part = numerator + 1; part <= denominator; part += 1) {
+        await card.locator('.fraction-piece-bank button:not([disabled])').first().click()
+        await page.getByRole('button', { name: `Colocar pieza en parte ${part}` }).click()
+      }
+      await page.getByRole('button', { name: 'Comprobar el entero' }).click()
+    }
+    await expect(page.getByRole('status')).toContainText('¡Correcto! ¡Muy bien!')
+    if (question < 4) await expect(card).not.toHaveAttribute('data-key', key, { timeout: 5_000 })
+  }
+  await expect(page.getByRole('heading', { name: '¡Exploraste cinco fracciones!' })).toBeVisible({ timeout: 5_000 })
+  await page.getByRole('button', { name: 'Practicar con nuevos desafíos' }).click()
+  await expect(page.locator('.fraction-question')).not.toHaveAttribute('data-key', recentKeys[0])
+  await page.waitForFunction(() => (JSON.parse(localStorage.getItem('learning-adventure:v1') ?? '{}').recentFractionExercises?.length ?? 0) >= 10)
+  const history = await page.evaluate(() => JSON.parse(localStorage.getItem('learning-adventure:v1') ?? '{}').recentFractionExercises)
+  expect(history.length).toBeGreaterThanOrEqual(10)
 })
 
 test('el laberinto ejecuta comandos y la colocación ofrece alternativa táctil', async ({ page }) => {

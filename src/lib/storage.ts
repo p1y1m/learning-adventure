@@ -12,6 +12,7 @@ export const initialProgress: ProgressState = {
   multiplicationAttempts: {},
   multiplicationFactStats: {},
   recentMultiplicationQuestions: {},
+  recentFractionExercises: [],
   technologyObjectives: [],
   savedSearches: [],
   savedLabCreations: {},
@@ -39,6 +40,9 @@ export function loadProgress(): ProgressState {
       multiplicationAttempts: sanitizeTableAttempts(value.multiplicationAttempts),
       multiplicationFactStats: sanitizeFactStats(value.multiplicationFactStats),
       recentMultiplicationQuestions: sanitizeQuestionHistory(value.recentMultiplicationQuestions),
+      recentFractionExercises: Array.isArray(value.recentFractionExercises)
+        ? value.recentFractionExercises.filter((item): item is string => typeof item === 'string' && /^[a-z0-9/\- ]{1,80}$/i.test(item)).slice(-20)
+        : [],
       technologyObjectives: Array.isArray(value.technologyObjectives)
         ? value.technologyObjectives.filter((item) => typeof item === 'string')
         : [],

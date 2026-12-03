@@ -12,7 +12,7 @@ Fuente oficial: [Matemática 3° básico](https://www.curriculumnacional.cl/curr
 | Adición, sustracción y problemas cotidianos | MA03 OA 06 y OA 10 | Estrategias breves de cálculo y resolución de situaciones de uno o dos pasos. |
 | Repartir frutillas | MA03 OA 09 | División como repartición y relación inversa con la multiplicación. |
 | Secuencia de cinco en cinco | MA03 OA 12 | Generación y descripción de patrones numéricos. |
-| Una parte de pizza | MA03 OA 11 | Fracciones de uso común como parte de un todo. |
+| Aventura de fracciones | MA03 OA 11 | Banco generativo de más de 100 variaciones para 1/2, 1/3, 1/4, 2/3 y 3/4. Seis mecánicas: reconocer, pintar, emparejar, completar enteros, comparar fracciones de igual denominador y resolver situaciones cotidianas, con figuras circulares, barras, rectángulos y chocolate. |
 | Votos por animales | MA03 OA 25 | Lectura e interpretación de un gráfico de barra simple representado verbalmente. |
 | Figura de tres lados | MA03 OA 15 | Reconocimiento de formas y atributos geométricos básicos. |
 | Perímetro | MA03 OA 21 | Cálculo del perímetro de figuras simples a partir de sus lados. |

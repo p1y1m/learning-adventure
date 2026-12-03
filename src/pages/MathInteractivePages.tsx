@@ -6,6 +6,7 @@ import { Icon } from '../components/Icons'
 import { useProgress } from '../context/ProgressContext'
 import { useLearningSupport } from '../hooks/useLearningSupport'
 import type { Screen } from '../types'
+import { FractionPractice } from './FractionPractice'
 
 export type MathLabKind = 'match' | 'array' | 'groups' | 'pattern' | 'division' | 'fraction' | 'perimeter' | 'chart' | 'money'
 export const mathInteractiveLabs: { id: string; kind: MathLabKind; title: string; summary: string; multiplication: boolean; icon: string }[] = [
@@ -15,7 +16,7 @@ export const mathInteractiveLabs: { id: string; kind: MathLabKind; title: string
   { id: 'pattern-builder', kind: 'pattern', title: 'Saltos multiplicativos', summary: 'Completa un patrón moviendo números.', multiplication: true, icon: '🪜' },
   { id: 'division-groups', kind: 'division', title: 'Reparto en grupos', summary: 'Divide objetos construyendo grupos iguales.', multiplication: true, icon: '🍎' },
   { id: 'match-families', kind: 'match', title: 'Familias relacionadas', summary: 'Relaciona multiplicaciones equivalentes.', multiplication: true, icon: '↔️' },
-  { id: 'fraction-painter', kind: 'fraction', title: 'Pinta una fracción', summary: 'Toca partes iguales de una figura.', multiplication: false, icon: '◔' },
+  { id: 'fraction-painter', kind: 'fraction', title: 'Aventura de fracciones', summary: 'Cinco desafíos nuevos para representar, completar y comparar fracciones.', multiplication: false, icon: '◔' },
   { id: 'perimeter-builder', kind: 'perimeter', title: 'Camino del perímetro', summary: 'Ajusta los lados y recorre el borde.', multiplication: false, icon: '📐' },
   { id: 'chart-builder', kind: 'chart', title: 'Construye un gráfico', summary: 'Levanta barras para representar datos.', multiplication: false, icon: '📊' },
   { id: 'money-builder', kind: 'money', title: 'Monedas exactas', summary: 'Combina monedas para alcanzar un precio.', multiplication: false, icon: '🪙' },
@@ -35,7 +36,7 @@ export function MathInteractiveHub({ labId, navigate }: { labId: string; navigat
     case 'groups': return <GroupsLab lab={lab} navigate={navigate} />
     case 'pattern': return <PatternLab lab={lab} navigate={navigate} />
     case 'division': return <DivisionLab lab={lab} navigate={navigate} />
-    case 'fraction': return <FractionLab lab={lab} navigate={navigate} />
+    case 'fraction': return <FractionPractice lab={lab} navigate={navigate} />
     case 'perimeter': return <PerimeterLab lab={lab} navigate={navigate} />
     case 'chart': return <ChartLab lab={lab} navigate={navigate} />
     case 'money': return <MoneyLab lab={lab} navigate={navigate} />
@@ -106,12 +107,6 @@ function DivisionLab({ lab, navigate }: Props) {
   const [baskets, setBaskets] = useState(2)
   const each = 12 / baskets
   return <LabFrame lab={lab} state={state} navigate={navigate} detail={`12 ÷ 3 = ${each} ✓`}><div className="division-builder"><Stepper label="Canastos" value={baskets} set={setBaskets} min={2} max={6} /><div>{Array.from({ length: baskets }, (_, basket) => <span key={basket}>{Number.isInteger(each) ? Array.from({ length: each }, (_, i) => <i key={i}>🍎</i>) : 'No queda igual'}</span>)}</div></div><button className="secondary-button centered-button" onClick={() => baskets === 3 ? state.win() : state.support.requestHint()}>Comprobar reparto</button></LabFrame>
-}
-
-function FractionLab({ lab, navigate }: Props) {
-  const state = useMathLab(lab, ['La figura tiene 8 partes iguales.', 'Toca exactamente 3 partes.', 'Has pintado 3/8.'])
-  const [selected, setSelected] = useState<number[]>([])
-  return <LabFrame lab={lab} state={state} navigate={navigate} detail="3 de 8 partes = 3/8 ✓"><h2>Pinta 3/8 de la figura</h2><div className="fraction-painter">{Array.from({ length: 8 }, (_, i) => <button aria-label={`Parte ${i + 1}`} className={selected.includes(i) ? 'painted' : ''} key={i} onClick={() => setSelected((old) => old.includes(i) ? old.filter((n) => n !== i) : [...old, i])} />)}</div><button className="secondary-button centered-button" onClick={() => selected.length === 3 ? state.win() : state.support.requestHint()}>Comprobar fracción</button></LabFrame>
 }
 
 function PerimeterLab({ lab, navigate }: Props) {
